@@ -1,0 +1,67 @@
+---
+import "../styles/global.css";
+import { person } from "../data/site.js";
+import { u } from "../lib/url.js";
+
+const { title, description, home = false } = Astro.props;
+const links = [
+  ["experience", "Experience"],
+  ["case-studies", "Case studies"],
+  ["projects", "Projects"],
+  ["contact", "Contact"],
+];
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="icon" href={u("favicon.svg")} type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script is:inline>
+    try { var t = localStorage.getItem("theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+  </script>
+</head>
+<body>
+  <header class="site-head">
+    <div class="wrap row">
+      <a class="brand" href={u("")}>{person.name}</a>
+      <nav aria-label="Sections">
+        {links.map(([id, label]) => <a href={home ? `#${id}` : u(`#${id}`)}>{label}</a>)}
+        <button class="theme-btn" id="theme-btn" type="button" aria-label="Toggle light or dark theme">Dark</button>
+      </nav>
+    </div>
+  </header>
+
+  <slot />
+
+  <footer class="site-foot">
+    <div class="wrap row">
+      <span>© {year} {person.name}</span>
+      <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    const root = document.documentElement;
+    const btn = document.getElementById("theme-btn");
+    const isDark = () => {
+      const t = root.getAttribute("data-theme");
+      return t ? t === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+    };
+    const paint = () => { if (btn) btn.textContent = isDark() ? "Light" : "Dark"; };
+    paint();
+    btn?.addEventListener("click", () => {
+      const next = isDark() ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("theme", next); } catch (e) {}
+      paint();
+    });
+  </script>
+</body>
+</html>

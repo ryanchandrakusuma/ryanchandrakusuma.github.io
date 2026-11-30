@@ -1,0 +1,63 @@
+---
+import Base from "../../layouts/Base.astro";
+import Status from "../../components/Status.astro";
+import Diagram from "../../components/Diagram.astro";
+import { projects } from "../../lib/entries.js";
+import { u } from "../../lib/url.js";
+import { person } from "../../data/site.js";
+
+export function getStaticPaths() {
+  return projects.map((p, i) => ({
+    params: { slug: p.slug },
+    props: { project: p, prev: projects[i - 1] ?? null, next: projects[i + 1] ?? null },
+  }));
+}
+
+const { project, prev, next } = Astro.props;
+const { data, Content } = project;
+const images = data.images ?? [];
+const phones = data.phones ?? [];
+const links = data.links ?? [];
+---
+<Base title={`${data.title} — ${person.name}`} description={data.summary}>
+  <main class="wrap article">
+    <a class="back" href={u("#projects")}>← All projects</a>
+    <header>
+      <p class="kicker">{data.type} project <Status status={data.status} /></p>
+      <h1>{data.title}</h1>
+      <p class="lead">{data.summary}</p>
+      <p class="stack"><span>Stack:</span> {data.stack.join(", ")}</p>
+      {links.length > 0 && (
+        <p class="links">{links.map((l) => <a href={l.href} target="_blank" rel="noopener">{l.label} ↗</a>)}</p>
+      )}
+    </header>
+
+    <Diagram diagram={data.diagram} />
+
+    <article class="prose"><Content /></article>
+
+    {images.length > 0 && (
+      <div class="gallery">
+        {images.map((img) => (
+          <figure class={img.wide ? "wide" : ""}>
+            <a href={u(img.src)} target="_blank" rel="noopener"><img src={u(img.src)} alt={img.alt} loading="lazy" /></a>
+            <figcaption>{img.alt}</figcaption>
+          </figure>
+        ))}
+      </div>
+    )}
+    {phones.length > 0 && (
+      <div class="gallery phones">
+        {phones.map((img) => (
+          <a href={u(img.src)} target="_blank" rel="noopener"><img src={u(img.src)} alt={img.alt} loading="lazy" /></a>
+        ))}
+      </div>
+    )}
+
+    <nav class="pager" aria-label="More projects">
+      {prev ? <a href={u(`projects/${prev.slug}/`)}><span>Previous</span>{prev.data.title}</a> : <span></span>}
+      {next ? <a class="next" href={u(`projects/${next.slug}/`)}><span>Next</span>{next.data.title}</a>
+            : <a class="next" href={u("#contact")}><span>Next</span>Contact</a>}
+    </nav>
+  </main>
+</Base>

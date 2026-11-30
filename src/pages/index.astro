@@ -1,0 +1,139 @@
+---
+import Base from "../layouts/Base.astro";
+import Status from "../components/Status.astro";
+import { person, jobs, skillGroups, credentials } from "../data/site.js";
+import { docs, projects } from "../lib/entries.js";
+import { u, fmtMonth, duration } from "../lib/url.js";
+
+// Newest first. `end: null` = current ("Present").
+const sortedJobs = [...jobs].sort((a, b) => b.start.localeCompare(a.start));
+const pad = (n) => String(n).padStart(2, "0");
+const waLink = person.whatsapp
+  ? `https://wa.me/${person.whatsapp}?text=${encodeURIComponent("Hi Ryan, I found your portfolio.")}`
+  : null;
+---
+<Base
+  home
+  title={`${person.name} — ${person.role} & ${person.secondaryRole}`}
+  description={`${person.name}: Data Engineer and Software Engineer building reliable ELT pipelines, data platforms and backend services with Python, Spark, AWS, Snowflake and Laravel.`}
+>
+  <main class="wrap" id="top">
+    <section class="intro">
+      <div class="intro-head">
+        <div>
+          <p class="kicker">{person.role} · {person.secondaryRole}</p>
+          <h1>I build data pipelines you can trust.</h1>
+        </div>
+        <img class="portrait-photo" src={u("photo.jpg")} alt={`Portrait of ${person.name}`} width="160" height="160" />
+      </div>
+      <p class="lead">
+        Hi, I'm Ryan, a data engineer with a software engineering background. I build data pipelines,
+        data platforms and backend services that teams can rely on every day.
+      </p>
+      <p>
+        I care most about <strong>automation</strong>, <strong>observability</strong> and <strong>accuracy</strong>:
+        systems that run on their own, show what they're doing, and get the numbers right.
+      </p>
+      <p class="meta-line">{person.location} · Open to {person.openTo}</p>
+      <p class="links">
+        <a href={`mailto:${person.email}`}>Email</a>
+        {person.whatsapp && <a href={waLink} target="_blank" rel="noopener noreferrer">WhatsApp</a>}
+        <a href={person.github}>GitHub</a>
+        {person.linkedin && <a href={person.linkedin}>LinkedIn</a>}
+        {person.cv && <a href={u(person.cv)}>Download CV</a>}
+      </p>
+    </section>
+
+    <section id="experience">
+      <h2>Experience</h2>
+      <ol class="jobs">
+        {sortedJobs.map((j) => (
+          <li class={`job ${j.kind === "break" ? "break" : ""}`}>
+            <div class="job-head">
+              <h3>{j.company}</h3>
+              <span class="dates">{fmtMonth(j.start)} – {fmtMonth(j.end)}</span>
+            </div>
+            <p class="job-role">
+              {j.role}{j.location && <> · {j.location}</>}
+              <span class="dur"> · {duration(j.start, j.end)}</span>
+            </p>
+            {j.kind === "break" ? (
+              <p class="job-note">{j.points[0]}</p>
+            ) : (
+              <>
+                <p class="job-focus">{j.metric}</p>
+                <details>
+                  <summary>What I did</summary>
+                  <ul>{j.points.map((p) => <li>{p}</li>)}</ul>
+                  {j.stack && <p class="stack"><span>Stack:</span> {j.stack.join(", ")}</p>}
+                </details>
+                {j.link && <a class="more" href={u(j.link.href)}>Read the {j.link.label === "design doc" ? "case study" : j.link.label} →</a>}
+              </>
+            )}
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section id="case-studies">
+      <h2>Case studies</h2>
+      <p class="section-lede">How I worked through real problems: the context, the decision, the trade-offs and the result.</p>
+      <ol class="studies">
+        {docs.map((d, i) => (
+          <li>
+            <span class="num">{pad(i + 1)}</span>
+            <div>
+              <a class="study-title" href={u(`case-studies/${d.slug}/`)}>{d.data.short}</a>
+              <p>{d.data.summary}</p>
+              <p class="study-meta">{d.data.company} · {d.data.before} → <strong>{d.data.after}</strong></p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <ul class="projects">
+        {projects.map((p) => (
+          <li>
+            <a href={u(`projects/${p.slug}/`)}>
+              <div class="p-text">
+                <span class="p-title">{p.data.title}</span>
+                <span class="p-sum">{p.data.summary}</span>
+                <span class="p-meta"><Status status={p.data.status} /> {p.data.type} · {p.data.stack.slice(0, 3).join(", ")}</span>
+              </div>
+              {p.data.cover && <img class={p.data.portrait ? "portrait" : ""} src={u(p.data.cover)} alt="" loading="lazy" />}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <dl class="skills">
+        {skillGroups.map((s) => (<><dt>{s.group}</dt><dd>{s.items}</dd></>))}
+      </dl>
+
+      <h3 class="minor">Education &amp; certifications</h3>
+      <ul class="creds">
+        {credentials.map((c) => (
+          <li><strong>{c.name}</strong> <span>{c.org}{c.note ? `, ${c.note}` : ""}</span></li>
+        ))}
+      </ul>
+    </section>
+
+    <section id="contact" class="contact">
+      <h2>Contact</h2>
+      <p class="big">Hiring for a data or backend role? I'd like to hear about it.</p>
+      <p>Email or WhatsApp is the fastest way to reach me. I'm open to remote work or relocation.</p>
+      <p class="links">
+        <a href={`mailto:${person.email}`}>{person.email}</a>
+        {person.whatsapp && <a href={waLink} target="_blank" rel="noopener noreferrer">WhatsApp</a>}
+        <a href={person.github}>GitHub</a>
+        {person.linkedin && <a href={person.linkedin}>LinkedIn</a>}
+      </p>
+    </section>
+  </main>
+</Base>

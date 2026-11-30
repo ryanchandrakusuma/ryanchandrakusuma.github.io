@@ -1,0 +1,47 @@
+---
+import Base from "../../layouts/Base.astro";
+import { docs } from "../../lib/entries.js";
+import { u } from "../../lib/url.js";
+import { person } from "../../data/site.js";
+import Diagram from "../../components/Diagram.astro";
+
+export function getStaticPaths() {
+  return docs.map((d, i) => ({
+    params: { slug: d.slug },
+    props: { doc: d, prev: docs[i - 1] ?? null, next: docs[i + 1] ?? null },
+  }));
+}
+
+const { doc, prev, next } = Astro.props;
+const { data, Content } = doc;
+---
+<Base title={`${data.short} — ${person.name}`} description={data.summary}>
+  <main class="wrap article">
+    <a class="back" href={u("#case-studies")}>← All case studies</a>
+    <header>
+      <p class="kicker">{data.company} · Case study</p>
+      <h1>{data.title}</h1>
+      <p class="lead">{data.summary}</p>
+      <dl class="facts">
+        <div><dt>Role</dt><dd>{data.role}</dd></div>
+        <div><dt>Scope</dt><dd>{data.scope}</dd></div>
+        <div><dt>Stack</dt><dd>{data.stack.join(", ")}</dd></div>
+        <div><dt>Status</dt><dd>{data.status}</dd></div>
+      </dl>
+      <p class="result">
+        <span class="from">{data.before}</span> → <span class="to">{data.after}</span>
+        <span class="label">{data.resultLabel}</span>
+      </p>
+    </header>
+
+    <Diagram diagram={data.diagram} />
+
+    <article class="prose"><Content /></article>
+
+    <nav class="pager" aria-label="More case studies">
+      {prev ? <a href={u(`case-studies/${prev.slug}/`)}><span>Previous</span>{prev.data.short}</a> : <span></span>}
+      {next ? <a class="next" href={u(`case-studies/${next.slug}/`)}><span>Next</span>{next.data.short}</a>
+            : <a class="next" href={u("#projects")}><span>Next</span>Projects</a>}
+    </nav>
+  </main>
+</Base>

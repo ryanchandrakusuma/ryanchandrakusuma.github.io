@@ -1,0 +1,16 @@
+---
+// Coloured pill for a project's status. Unknown values fall back to the neutral "plan" style,
+// so a typo shows up grey instead of looking like a real status.
+const KIND = {
+  live: "live",
+  shipped: "live",
+  published: "pub",
+  "in progress": "wip",
+  "debug build": "wip",
+  learning: "learn",
+  planned: "plan",
+};
+const { status = "" } = Astro.props;
+const kind = KIND[status.toLowerCase()] ?? "plan";
+---
+<span class={`status ${kind}`}>{status}</span>

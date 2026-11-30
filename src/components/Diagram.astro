@@ -1,0 +1,37 @@
+---
+// Flow diagram from case-study front matter.
+// diagram: { caption, lanes: [{ label, stages: [{ label, note, nodes: [{ t, s }] }] }], band }
+// Desktop: each lane runs left → right. Phones: stages stack top → bottom.
+const { diagram } = Astro.props;
+const lanes = diagram?.lanes ?? [];
+---
+{lanes.length > 0 && (
+  <figure class="diagram">
+    {lanes.map((lane) => (
+      <div class={`d-lane ${lane.muted ? "muted" : ""}`}>
+        {lane.label && <p class="d-lane-label">{lane.label}</p>}
+        <div class="d-row">
+          {lane.stages.map((st, i) => (
+            <>
+              {i > 0 && <span class="d-arrow" aria-hidden="true"></span>}
+              <div class="d-stage">
+                {st.label && <p class="d-stage-label">{st.label}</p>}
+                <div class="d-nodes">
+                  {st.nodes.map((n) => (
+                    <div class={`d-node ${n.hi ? "hi" : ""}`}>
+                      <strong>{n.t}</strong>
+                      {n.s && <span>{n.s}</span>}
+                    </div>
+                  ))}
+                </div>
+                {st.note && <p class="d-note">{st.note}</p>}
+              </div>
+            </>
+          ))}
+        </div>
+      </div>
+    ))}
+    {diagram.band && <p class="d-band">{diagram.band}</p>}
+    {diagram.caption && <figcaption>{diagram.caption}</figcaption>}
+  </figure>
+)}
