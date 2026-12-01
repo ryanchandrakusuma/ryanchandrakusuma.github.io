@@ -2,6 +2,7 @@
 title: "We's MD"
 summary: "Manga reader app inspired by Tachiyomi, fetching data straight from the MangaDex API."
 type: "personal"
+date: "Mar – May 2023"
 status: "debug build"
 order: 2
 stack: ["Flutter", "Dart", "MangaDex API", "State management"]

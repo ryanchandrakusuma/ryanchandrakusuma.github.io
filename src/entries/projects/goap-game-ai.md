@@ -2,6 +2,7 @@
 title: "Goal-Oriented Action Planning AI"
 summary: "Final thesis: adaptive turn-based game AI using GOAP, compared against a Finite-State Machine."
 type: "thesis"
+date: "2021"
 status: "published"
 order: 3
 stack: ["Unreal Engine 4", "GOAP", "FSM", "Game AI"]

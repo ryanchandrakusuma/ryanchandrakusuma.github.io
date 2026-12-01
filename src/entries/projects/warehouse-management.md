@@ -2,6 +2,7 @@
 title: "Warehouse Management"
 summary: "ERP-style inventory app for NusaNet: stock transfers, incoming items, QC, purchase and sales orders."
 type: "freelance"
+date: "Mar 2023 – Jan 2024"
 status: "shipped"
 order: 1
 stack: ["Laravel 9", "Laravel Breeze", "AdminLTE", "PHP"]

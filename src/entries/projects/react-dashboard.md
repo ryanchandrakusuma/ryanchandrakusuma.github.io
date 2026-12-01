@@ -2,6 +2,7 @@
 title: "React Dashboard"
 summary: "Admin dashboard with a React front end and an Express + MongoDB API."
 type: "personal"
+date: "Jan 2023"
 status: "learning"
 order: 4
 stack: ["React", "Material UI", "Redux Toolkit", "Node.js", "Express", "MongoDB"]

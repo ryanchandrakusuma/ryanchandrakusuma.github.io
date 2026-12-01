@@ -2,6 +2,7 @@
 title: "Adiwarna Antaradar website"
 summary: "Main page and navbar for a Petra Visual Communication Design exhibition site."
 type: "volunteer"
+date: "2019"
 status: "live"
 order: 7
 stack: ["Bootstrap", "HTML", "CSS"]

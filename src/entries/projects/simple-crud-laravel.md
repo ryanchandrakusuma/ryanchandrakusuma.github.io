@@ -2,6 +2,7 @@
 title: "Simple CRUD Laravel"
 summary: "Starter template for take-home assignments, using Laravel Breeze and the Repository pattern."
 type: "open source"
+date: "Oct 2023"
 status: "published"
 order: 6
 stack: ["Laravel", "Laravel Breeze", "Repository pattern", "PHP"]

@@ -2,6 +2,7 @@
 title: "Expense and life-admin assistant"
 summary: "A Discord bot that turns payment-receipt emails into a live spending dashboard, with a Claude agent I can ask in plain words. Built with Claude Code."
 type: "personal"
+date: "2026"
 status: "live"
 order: -1
 stack: ["Python", "Gmail API", "Google Sheets API", "Claude API", "discord.py", "Docker", "pytest"]

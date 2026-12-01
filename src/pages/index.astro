@@ -101,7 +101,7 @@ const waLink = person.whatsapp
               <div class="p-text">
                 <span class="p-title">{p.data.title}</span>
                 <span class="p-sum">{p.data.summary}</span>
-                <span class="p-meta"><Status status={p.data.status} /> {p.data.type} · {p.data.stack.slice(0, 3).join(", ")}</span>
+                <span class="p-meta"><Status status={p.data.status} /> {p.data.type}{p.data.date && ` · ${p.data.date}`} · {p.data.stack.slice(0, 3).join(", ")}</span>
               </div>
               {p.data.cover && <img class={p.data.portrait ? "portrait" : ""} src={u(p.data.cover)} alt="" loading="lazy" />}
             </a>

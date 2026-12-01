@@ -2,6 +2,7 @@
 title: "AYOREK"
 summary: "Augmented reality app for learning the history of Hotel Majapahit Surabaya."
 type: "university"
+date: "2022"
 status: "published"
 order: 5
 stack: ["Unity", "Vuforia", "AR"]

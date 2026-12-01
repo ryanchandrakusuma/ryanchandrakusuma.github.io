@@ -23,7 +23,7 @@ const links = data.links ?? [];
   <main class="wrap article">
     <a class="back" href={u("#projects")}>← All projects</a>
     <header>
-      <p class="kicker">{data.type} project <Status status={data.status} /></p>
+      <p class="kicker">{data.type} project{data.date && ` · ${data.date}`} <Status status={data.status} /></p>
       <h1>{data.title}</h1>
       <p class="lead">{data.summary}</p>
       <p class="stack"><span>Stack:</span> {data.stack.join(", ")}</p>
